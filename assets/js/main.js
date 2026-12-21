@@ -1,7 +1,9 @@
 document.addEventListener("DOMContentLoaded",function(){
-var toggle=document.getElementById("navToggle"),nav=document.getElementById("mainNav");
-if(toggle){toggle.addEventListener("click",function(){var open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",open)})}
-var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add("in")},(i%4)*90);io.unobserve(e.target)}})},{threshold:.12});
+var toggle=document.getElementById("navToggle"),nav=document.getElementById("mainNav"),header=document.querySelector(".site-header");
+if(toggle&&nav){toggle.addEventListener("click",function(){var open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",open);if(header)header.classList.toggle("menu-open",open)})}
+function onScroll(){if(header)header.classList.toggle("scrolled",window.scrollY>40)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add("in")},(i%4)*80);io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
 var end=+e.target.dataset.count,start=performance.now();
